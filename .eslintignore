@@ -1,2 +1,5 @@
 # 생성 파일 — build-licenses가 만든 라이선스 데이터
 src/data/licenses.ts
+
+# GitHub Pages 문서 — 브라우저용 정적 파일이라 앱 lint 대상이 아님
+docs/
