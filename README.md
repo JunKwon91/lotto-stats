@@ -27,9 +27,9 @@
 
 ## 스크린샷
 
-| 스플래시 | 홈 | 통계 | 추천 | 즐겨찾기 |
+| 홈 | 회차 상세 | 통계 | 추천 | 즐겨찾기 |
 |---|---|---|---|---|
-| ![스플래시](screenshots/splash.png) | ![홈](screenshots/home.png) | ![통계](screenshots/statistics.png) | ![추천](screenshots/recommend.png) | ![즐겨찾기](screenshots/favorites.png) |
+| ![홈](screenshots/home.png) | ![회차 상세](screenshots/round-detail.png) | ![통계](screenshots/statistics.png) | ![추천](screenshots/recommend.png) | ![즐겨찾기](screenshots/favorites.png) |
 
 ## 주요 기능
 
