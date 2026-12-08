@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LottoStats 앱 기획서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/plan.css">
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <b>LottoStats</b>
+    <nav class="docs" aria-label="문서"><a href="index.html" aria-current="page">앱 기획서</a><a href="report.html">결과 보고서</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="목차">
+  <b>목차</b>
+  <ol>
+    <li><a href="#cover">문서 정보</a></li>
+    <li><a href="#overview">1. 개요</a></li>
+    <li><a href="#scope">2. 범위와 성공 기준</a></li>
+    <li><a href="#req">3. 요구사항</a></li>
+    <li><a href="#ia">4. 정보 구조</a></li>
+    <li><a href="#screens">5. 화면 설계</a></li>
+    <li><a href="#system">6. 시스템 구성</a></li>
+    <li><a href="#tech">7. 기술 결정</a></li>
+    <li><a href="#schedule">8. 일정</a></li>
+  </ol>
+</nav>
+
+<main class="sheet">
+<section class="cover" id="cover">
+  <p class="kind">앱 기획서</p>
+  <h1>LottoStats 로또 통계 앱 기획서</h1>
+  <p class="lead">한국 로또 6/45의 전 회차 당첨 데이터를 집계·시각화하고, 통계적 경향을 반영한 번호 조합을 제안하는 모바일 앱의 기획서입니다. 개발에 들어가기 전에 정한 목표, 범위, 요구사항, 화면 설계를 담았습니다.</p>
+  <div class="scroll"><table class="info">
+    <tbody>
+      <tr><th>문서명</th><td>LottoStats 앱 기획서</td><th>버전</th><td>v1.0</td></tr>
+      <tr><th>프로젝트</th><td>LottoStats (개인 프로젝트)</td><th>작성</th><td>JunKwon91</td></tr>
+      <tr><th>기준 시점</th><td>개발 착수 전 (M1 이전)</td><th>플랫폼</th><td>iOS · Android</td></tr>
+      <tr><th>담당</th><td>기획 · Figma 디자인 · 개발 1인</td><th>관련 문서</th><td><a href="report.html">결과 보고서</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>변경 이력</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>버전</th><th>일자</th><th>내용</th></tr></thead>
+    <tbody><tr><td>v1.0</td><td>2026.12.08</td><td>개발 전 기획 내용과 Figma 시안을 공개용 문서로 정리</td></tr></tbody>
+  </table></div>
+</section>
+
+<section id="overview">
+  <h2>1. 개요</h2>
+  <h3>1.1 배경과 문제</h3>
+  <p class="quote">로또 6/45의 각 회차는 서로 독립된 사건이고, 1등 확률은 1/8,145,060입니다. 따라서 이 앱은 당첨을 예측하지 않고, 번호가 실제로 어떻게 나왔는지를 정직하게 보여 주는 통계 분석 도구로 만듭니다.</p>
+  <div class="cols">
+    <div>
+      <h3>1.2 사용자가 얻는 것</h3>
+      <ul>
+        <li>이번 회차 당첨번호와 당첨금을 바로 확인</li>
+        <li>지난 회차가 실제로 어떻게 나왔는지 통계로 확인</li>
+        <li>근거를 밝힌 번호 조합과, 그 조합의 추첨 결과</li>
+      </ul>
+    </div>
+    <div>
+      <h3>1.3 프로젝트 목표</h3>
+      <ul>
+        <li>작은 규모로, 완성도 높게 끝까지 마무리한다</li>
+        <li>통계 알고리즘, 데이터 시각화, 캐싱, 공공 데이터 연동 역량을 보여 준다</li>
+        <li>공통 컴포넌트를 디자인 시스템 라이브러리로 분리해 공개한다</li>
+      </ul>
+    </div>
+  </div>
+  <h3>1.4 주요 화면 (Figma 시안, 다크·라이트)</h3>
+  <div class="reel" style="--n:4">
+    <figure><img src="assets/screens/design/home-fit.jpg" data-light="assets/screens/design/home-light-fit.jpg" alt="홈 화면 시안"><figcaption>홈</figcaption></figure>
+    <figure><img src="assets/screens/design/statistics-fit.jpg" data-light="assets/screens/design/statistics-light-fit.jpg" alt="통계 화면 시안"><figcaption>통계</figcaption></figure>
+    <figure><img src="assets/screens/design/recommend-fit.jpg" data-light="assets/screens/design/recommend-light-fit.jpg" alt="추천 화면 시안"><figcaption>추천</figcaption></figure>
+    <figure><img src="assets/screens/design/favorites-fit.jpg" data-light="assets/screens/design/favorites-light-fit.jpg" alt="즐겨찾기 화면 시안"><figcaption>즐겨찾기</figcaption></figure>
+  </div>
+</section>
+
+<section id="scope">
+  <h2>2. 범위와 성공 기준</h2>
+  <h3>2.1 범위</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>구분</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>포함</th><td>회차 조회(최신·전체·상세), 통계 8지표와 분석 범위 선택, 추천 알고리즘 5종, 즐겨찾기 저장과 추첨 결과 자동 비교, 설정</td></tr>
+      <tr><th>제외</th><td>당첨 예측과 "확률을 높인다"는 표현, 자체 서버·로그인·결제·구매 기능</td></tr>
+      <tr><th>후속</th><td>직접 만든 햅틱·홈 위젯 라이브러리 연동 (M6)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>2.2 성공 기준</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>번호</th><th>기준</th><th>확인 방법</th></tr></thead>
+    <tbody>
+      <tr><td class="id">S1</td><td>네트워크가 없어도 크래시나 무한 로딩 없이 마지막 데이터를 보여 준다</td><td>오프라인 상황별 실기기 확인</td></tr>
+      <tr><td class="id">S2</td><td>새 회차가 나와도 앱을 다시 빌드하지 않는다</td><td>데이터 저장소 자동 갱신 후 앱 반영 확인</td></tr>
+      <tr><td class="id">S3</td><td>추천 결과를 재현할 수 있고, 파라미터는 실데이터로 정한다</td><td>시드 고정 재현, 시뮬레이션 기록</td></tr>
+      <tr><td class="id">S4</td><td>통계·추천·당첨 판정 로직을 자동 테스트로 검증한다</td><td>순수 함수 유닛 테스트</td></tr>
+      <tr><td class="id">S5</td><td>iOS·Android 실기기에서 빌드하고 저장소를 공개한다</td><td>실기기 빌드, v1.0.0 공개</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="req">
+  <h2>3. 요구사항</h2>
+  <h3>3.1 기능 요구사항</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>ID</th><th>기능</th><th>요구 내용</th><th>화면</th></tr></thead>
+    <tbody>
+      <tr><td class="id">F1</td><td>최신 회차 조회</td><td>앱을 켜면 이번 회차 당첨번호·보너스·1등 총 당첨금을 바로 보여 준다</td><td>SCR-01</td></tr>
+      <tr><td class="id">F2</td><td>회차 상세</td><td>등수별 당첨금·당첨자 수, 1등 당첨 유형, 총 판매액을 보여 준다</td><td>SCR-02</td></tr>
+      <tr><td class="id">F3</td><td>전체 회차 목록</td><td>1,200회가 넘는 회차를 검색·정렬해 찾을 수 있다</td><td>SCR-03</td></tr>
+      <tr><td class="id">F4</td><td>통계 분석</td><td>8가지 지표를 분석 범위(최근 10·30·50·100회, 전체)를 바꿔 가며 비교한다</td><td>SCR-04, 05</td></tr>
+      <tr><td class="id">F5</td><td>번호 추천</td><td>알고리즘과 세트 개수를 골라 조합을 만들고 바로 저장한다</td><td>SCR-06</td></tr>
+      <tr><td class="id">F6</td><td>즐겨찾기</td><td>조합을 메모와 함께 저장·편집·삭제하고, 번호를 직접 골라 추가한다</td><td>SCR-07, 08</td></tr>
+      <tr><td class="id">F7</td><td>추첨 결과 자동 비교</td><td>저장한 조합이 추첨 후 몇 등이었는지 자동으로 보여 준다</td><td>SCR-07</td></tr>
+      <tr><td class="id">F8</td><td>설정</td><td>테마와 기본 분석 범위를 바꾸고, 데이터를 다시 받거나 캐시를 지운다</td><td>SCR-09</td></tr>
+    </tbody>
+  </table></div>
+  <h3>3.2 비기능 요구사항</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>ID</th><th>항목</th><th>요구 내용</th></tr></thead>
+    <tbody>
+      <tr><td class="id">N1</td><td>첫 화면</td><td>앱을 켜면 기기에 저장된 데이터를 동기로 읽어 깜빡임 없이 바로 그린다</td></tr>
+      <tr><td class="id">N2</td><td>오프라인</td><td>최신 데이터 받기에 실패하면 저장된 데이터를 그대로 쓴다</td></tr>
+      <tr><td class="id">N3</td><td>긴 목록</td><td>1,200회 이상 목록은 가상화해 스크롤이 끊기지 않게 한다</td></tr>
+      <tr><td class="id">N4</td><td>테마</td><td>다크·라이트를 모두 지원하고, 색은 디자인 시스템 토큰만 쓴다</td></tr>
+      <tr><td class="id">N5</td><td>플랫폼 정책</td><td>Android의 16KB 페이지 크기 요구를 만족하는 버전으로 빌드한다</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="ia">
+  <h2>4. 정보 구조</h2>
+  <h3>4.1 메뉴 구조</h3>
+  <p>하단 탭 4개와, 탭을 숨기고 위에 쌓이는 스택 화면 5개로 구성합니다. 설정은 각 탭 상단의 설정 아이콘으로 들어갑니다.</p>
+  <div class="ia">
+    <div class="t"><b>홈</b><span>SCR-01</span><div class="s">회차 상세 SCR-02</div><div class="s">전체 회차 목록 SCR-03</div></div>
+    <div class="t"><b>통계</b><span>SCR-04</span><div class="s">전체 통계 SCR-05</div></div>
+    <div class="t"><b>추천</b><span>SCR-06</span></div>
+    <div class="t"><b>즐겨찾기</b><span>SCR-07</span><div class="s">조합 추가 SCR-08</div></div>
+  </div>
+  <h3>4.2 핵심 사용자 흐름</h3>
+  <div class="flow"><span>추천</span><i>→</i><span>알고리즘·세트 개수 선택</span><i>→</i><span>번호 생성</span><i>→</i><span>저장</span><i>→</i><span>즐겨찾기</span><i>→</i><span class="me">추첨 후 등수 자동 표시</span></div>
+</section>
+
+<section id="screens">
+  <h2>5. 화면 설계</h2>
+  <p class="note">화면마다 Figma 시안 위의 빨간 번호와 오른쪽 설명 표의 번호가 서로 대응합니다. 긴 화면은 프레임 안에서 스크롤되며, 하단 탭 바는 실제 앱처럼 화면 아래에 고정됩니다.</p>
+  <article class="sb" id="scr-01">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-01</td><th>화면명</th><td>홈</td></tr>
+      <tr><th>유형</th><td>하단 탭</td><th>진입 경로</th><td>앱 실행 → 홈</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F1</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="홈" data-design="assets/screens/design/home-body.jpg" data-tab="assets/screens/design/home-tab.jpg" data-design-light="assets/screens/design/home-light-body.jpg" data-tab-light="assets/screens/design/home-light-tab.jpg" data-marks="4,8.6;93,24.6;40,35.3;67,35.3;4,80.6"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>최신 회차 카드</td><td>가장 최근 회차의 당첨번호 6개와 보너스, 추첨일, 1등 총 당첨금</td></tr><tr><td><i class="no">2</i></td><td>상세보기</td><td>회차 상세(SCR-02)로 이동</td></tr><tr><td><i class="no">3</i></td><td>최근 당첨 내역</td><td>최신 회차 이전 3개 회차를 카드로 표시</td></tr><tr><td><i class="no">4</i></td><td>전체보기</td><td>전체 회차 목록(SCR-03)으로 이동</td></tr><tr><td><i class="no">5</i></td><td>통계 안내 카드</td><td>최근 100회 최다 출현 번호를 안내하는 카드</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>표시 규칙</b> · 공 색은 실제 로또의 번호대별 색(1–10 노랑, 11–20 파랑, 21–30 빨강, 31–40 회색, 41–45 초록)을 모든 화면에서 같게 쓴다.</p><p><b>데이터</b> · 앱을 켜면 기기에 저장된 데이터를 먼저 보여 주고, 최신 회차는 뒤에서 받아 갱신한다.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="sb" id="scr-02">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-02</td><th>화면명</th><td>회차 상세</td></tr>
+      <tr><th>유형</th><td>스택</td><th>진입 경로</th><td>홈 → 상세보기 / 전체 회차 → 회차 선택</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F2</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="회차 상세" data-design="assets/screens/design/round-detail.jpg" data-design-light="assets/screens/design/round-detail-light.jpg" data-marks="4,6.7;90,2.6;4,33.1;4,44.3;4,83.3;4,90.2"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>당첨번호</td><td>회차 번호, 추첨일, 당첨번호 6개와 보너스</td></tr><tr><td><i class="no">2</i></td><td>즐겨찾기</td><td>이 회차를 즐겨찾기에 저장</td></tr><tr><td><i class="no">3</i></td><td>1등 당첨 유형</td><td>1등 당첨의 자동·수동·반자동 건수</td></tr><tr><td><i class="no">4</i></td><td>등수별 당첨 결과</td><td>1–5등의 1인당 당첨금과 당첨 인원</td></tr><tr><td><i class="no">5</i></td><td>총 판매액</td><td>해당 회차 총 판매액</td></tr><tr><td><i class="no">6</i></td><td>총계</td><td>총 당첨자 수와 총 당첨금액</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>표시 규칙</b> · 금액은 원 단위 쉼표로 표기하고, 큰 금액은 억 단위로 줄인다.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="sb" id="scr-03">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-03</td><th>화면명</th><td>전체 회차 목록</td></tr>
+      <tr><th>유형</th><td>스택</td><th>진입 경로</th><td>홈 → 전체보기</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F3</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="전체 회차 목록" data-design="assets/screens/design/round-list.jpg" data-design-light="assets/screens/design/round-list-light.jpg" data-marks="4,6.9;4,12.6;18,19.8;4,22.2"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>회차 검색</td><td>회차 번호로 검색</td></tr><tr><td><i class="no">2</i></td><td>정렬</td><td>최신순·오래된순 전환</td></tr><tr><td><i class="no">3</i></td><td>연도 구분</td><td>연도가 바뀌는 곳에 연도 표시</td></tr><tr><td><i class="no">4</i></td><td>회차 카드</td><td>회차 번호, 추첨일, 당첨번호. 누르면 회차 상세(SCR-02)로 이동</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>성능</b> · 1,200회가 넘는 목록이므로 가상화 리스트로 그려 스크롤이 끊기지 않게 한다.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="sb" id="scr-04">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-04</td><th>화면명</th><td>통계</td></tr>
+      <tr><th>유형</th><td>하단 탭</td><th>진입 경로</th><td>하단 탭 → 통계</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F4</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="통계" data-design="assets/screens/design/statistics-body.jpg" data-tab="assets/screens/design/statistics-tab.jpg" data-design-light="assets/screens/design/statistics-light-body.jpg" data-tab-light="assets/screens/design/statistics-light-tab.jpg" data-marks="4,12.1;4,20.7;4,42;4,64.2;4,84.5"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>Hot·Cold</td><td>최근 100회 기준 자주 나온 번호와 오래 안 나온 번호 각 3개</td></tr><tr><td><i class="no">2</i></td><td>번호별 출현 빈도</td><td>번호별 출현 횟수 막대 차트, 최다 번호 강조</td></tr><tr><td><i class="no">3</i></td><td>홀짝 비율</td><td>홀수·짝수 구성 도넛 차트</td></tr><tr><td><i class="no">4</i></td><td>번호 합계 분포</td><td>6개 번호 합계의 구간별 비율</td></tr><tr><td><i class="no">5</i></td><td>전체 통계 보기</td><td>전체 통계(SCR-05)로 이동</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>분석 범위</b> · 통계 탭은 최근 100회 기준으로 고정한다.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="sb" id="scr-05">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-05</td><th>화면명</th><td>전체 통계</td></tr>
+      <tr><th>유형</th><td>스택</td><th>진입 경로</th><td>통계 → 전체 통계 보기</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F4</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="전체 통계" data-design="assets/screens/design/stats-detail.jpg" data-design-light="assets/screens/design/stats-detail-light.jpg" data-marks="4,2.7;4,4.9;4,14.8;4,25.1;4,35.7;4,51.5;4,63.8;4,74.4;4,85.3"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>분석 범위</td><td>100회차·30회차·전체 전환. 처음 범위는 설정의 기본 분석 범위</td></tr><tr><td><i class="no">2</i></td><td>출현 빈도</td><td>번호별 출현 횟수</td></tr><tr><td><i class="no">3</i></td><td>홀짝 비율</td><td>홀수·짝수 구성</td></tr><tr><td><i class="no">4</i></td><td>합계 추이</td><td>회차별 합계와 평균선</td></tr><tr><td><i class="no">5</i></td><td>미출현 기간</td><td>가장 오래 나오지 않은 번호 5개</td></tr><tr><td><i class="no">6</i></td><td>구간별 분포</td><td>번호대별 출현 비율</td></tr><tr><td><i class="no">7</i></td><td>연속 번호</td><td>연속된 번호가 함께 나온 비율</td></tr><tr><td><i class="no">8</i></td><td>끝수 분포</td><td>일의 자리별 출현 분포</td></tr><tr><td><i class="no">9</i></td><td>동반 출현</td><td>두 번호가 함께 나온 횟수를 색 강도로 표시</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>설계 원칙</b> · 집계는 범위를 모르는 순수 함수로 만들고, 범위 자르기는 화면이 맡는다.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="sb" id="scr-06">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-06</td><th>화면명</th><td>추천</td></tr>
+      <tr><th>유형</th><td>하단 탭</td><th>진입 경로</th><td>하단 탭 → 추천</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F5</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="추천" data-design="assets/screens/design/recommend-body.jpg" data-tab="assets/screens/design/recommend-tab.jpg" data-design-light="assets/screens/design/recommend-light-body.jpg" data-tab-light="assets/screens/design/recommend-light-tab.jpg" data-marks="4,17.1;26,67.1;4,75;4,88.9;88,93"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>알고리즘 선택</td><td>Hot·Cold·패턴·균형·랜덤 중 하나를 고르는 카드</td></tr><tr><td><i class="no">2</i></td><td>세트 개수</td><td>한 번에 만들 조합 수(1–5)</td></tr><tr><td><i class="no">3</i></td><td>번호 생성</td><td>선택한 알고리즘으로 조합 생성</td></tr><tr><td><i class="no">4</i></td><td>추천 결과</td><td>생성된 조합과 적용한 알고리즘 이름</td></tr><tr><td><i class="no">5</i></td><td>저장</td><td>조합을 즐겨찾기에 저장</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>표현 원칙</b> · "확률을 높인다"는 표현을 쓰지 않고, 어떤 경향을 반영했는지만 밝힌다.</p><p><b>설계 원칙</b> · 알고리즘은 난수 생성기를 주입받는 순수 함수로 두어 시드를 고정하면 결과가 재현되게 한다. 가중치와 조건 범위는 실데이터 시뮬레이션으로 정한다.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="sb" id="scr-07">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-07</td><th>화면명</th><td>즐겨찾기</td></tr>
+      <tr><th>유형</th><td>하단 탭</td><th>진입 경로</th><td>하단 탭 → 즐겨찾기</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F6, F7</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="즐겨찾기" data-design="assets/screens/design/favorites-body.jpg" data-tab="assets/screens/design/favorites-tab.jpg" data-design-light="assets/screens/design/favorites-light-body.jpg" data-tab-light="assets/screens/design/favorites-light-tab.jpg" data-marks="68,11.5;4,23.2;96,23.2;42,42"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>추가하기</td><td>조합 추가(SCR-08)로 이동</td></tr><tr><td><i class="no">2</i></td><td>조합 카드</td><td>메모와 번호 6개</td></tr><tr><td><i class="no">3</i></td><td>편집·삭제</td><td>조합 편집(SCR-08 재사용)과 삭제</td></tr><tr><td><i class="no">4</i></td><td>저장일</td><td>조합을 저장한 날짜</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>자동 비교</b> · 저장한 조합을 이후 추첨 결과와 비교해 등수를 보여 주고, 추첨 전이면 대기 상태로 표시한다.</p><p><b>저장</b> · 기기에 영구 저장한다.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="sb" id="scr-08">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-08</td><th>화면명</th><td>조합 추가</td></tr>
+      <tr><th>유형</th><td>스택</td><th>진입 경로</th><td>즐겨찾기 → 추가하기</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F6</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="조합 추가" data-design="assets/screens/design/favorite-add.jpg" data-design-light="assets/screens/design/favorite-add-light.jpg" data-marks="77,3.3;4,8.5;96,8.5;32,25.2;33,86.7"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>저장</td><td>6개를 모두 골랐을 때 저장</td></tr><tr><td><i class="no">2</i></td><td>선택 현황</td><td>고른 번호와 남은 칸(n / 6)</td></tr><tr><td><i class="no">3</i></td><td>초기화</td><td>선택한 번호 모두 해제</td></tr><tr><td><i class="no">4</i></td><td>번호판</td><td>1–45 번호. 누르면 선택, 다시 누르면 해제</td></tr><tr><td><i class="no">5</i></td><td>메모</td><td>선택 입력, 최대 30자</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>제약</b> · 번호는 6개까지만 고를 수 있다.</p></div>
+      </div>
+    </div>
+  </article>
+  <article class="sb" id="scr-09">
+    <div class="scroll"><table>
+      <tbody><tr><th>화면 ID</th><td class="id">SCR-09</td><th>화면명</th><td>설정</td></tr>
+      <tr><th>유형</th><td>스택</td><th>진입 경로</th><td>각 탭 상단 → 설정 아이콘</td></tr>
+      <tr><th>관련 요구사항</th><td colspan="3">F8</td></tr></tbody>
+    </table></div>
+    <div class="sbody">
+      <figure class="shot"><div data-name="설정" data-design="assets/screens/design/settings.jpg" data-design-light="assets/screens/design/settings-light.jpg" data-marks="15,12.2;37,30;44,38;15,47.5;15,82.5"></div></figure>
+      <div>
+        <table class="desc"><thead><tr><th class="c">번호</th><th>항목</th><th>설명</th></tr></thead><tbody><tr><td><i class="no">1</i></td><td>테마</td><td>다크·라이트·시스템</td></tr><tr><td><i class="no">2</i></td><td>햅틱 피드백</td><td>진동 피드백 켜고 끄기</td></tr><tr><td><i class="no">3</i></td><td>기본 분석 범위</td><td>전체 통계의 처음 범위</td></tr><tr><td><i class="no">4</i></td><td>정보</td><td>앱 버전, 개발자 GitHub, 오픈소스 라이선스, 이용약관</td></tr><tr><td><i class="no">5</i></td><td>데이터 관리</td><td>데이터 다시 불러오기, 캐시 삭제</td></tr></tbody></table>
+        <div class="policy"><h4>정책·규칙</h4><p><b>확인</b> · 캐시 삭제처럼 되돌릴 수 없는 동작은 확인 대화상자를 거친다.</p></div>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<section id="system">
+  <h2>6. 시스템 구성</h2>
+  <p>자체 API 서버는 비용·인증·유지보수 부담이 큽니다. 크롤러가 매주 토요일 22:00(KST)에 동행복권 당첨 데이터를 모아 공개 저장소에 JSON으로 올리고, 앱은 그 파일을 직접 읽습니다. 새 회차가 나와도 앱을 다시 빌드할 필요가 없습니다.</p>
+  <div class="flow"><span>동행복권</span><i>→</i><span>크롤러 (GitHub Actions)</span><i>→</i><span>lotto-data JSON</span><i>→</i><span class="me">LottoStats 앱</span><i>→</i><span>MMKV 캐시</span><i>+</i><span>TanStack Query</span></div>
+  <p class="note">초기 데이터는 공개 데이터셋(1–1,223회)을 한 번 변환해 넣고, 이후 회차는 크롤러가 이어 붙입니다. 수집은 <a href="https://github.com/JunKwon91/lotto-data">lotto-data</a> 저장소가 맡습니다.</p>
+</section>
+
+<section id="tech">
+  <h2>7. 기술 결정</h2>
+  <p>개발 전에 내린 결정입니다. 결정마다 상황, 선택, 포기한 옵션, 근거, 결과를 <a href="https://github.com/JunKwon91/lotto-stats/blob/main/DECISIONS.md">DECISIONS.md</a>에 남깁니다.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>번호</th><th>결정</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td class="id">ADR-01</td><td>React Native 0.81 + React 19</td><td>Google Play의 16KB 페이지 크기 의무화와 Reanimated 4, MMKV 4 등의 요구 범위를 동시에 만족하는 첫 버전</td></tr>
+      <tr><td class="id">ADR-04</td><td>UI 컴포넌트를 별도 디자인 시스템 라이브러리로 분리</td><td>Figma 변수 라이브러리와 맞추는 일을 앱 도메인과 떼어 관리하고, 앱에는 로또 전용 컴포넌트만 둔다</td></tr>
+      <tr><td class="id">ADR-06</td><td>백엔드 없이 GitHub raw JSON을 데이터 소스로</td><td>무인증·무료 호스팅, 데이터를 만드는 쪽과 쓰는 쪽을 JSON 스키마로만 연결</td></tr>
+      <tr><td class="id">ADR-07</td><td>MMKV 캐시 + TanStack Query 2단 로딩</td><td>동기 읽기로 첫 프레임을 즉시 그리고, 최신화와 재시도는 Query에 맡긴다</td></tr>
+      <tr><td class="id">ADR-08</td><td>타입 세이프 네비게이션 (Bottom Tab + Native Stack)</td><td>화면 간 파라미터를 타입으로 검사해 잘못된 이동을 컴파일 단계에서 막는다</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">기술 스택: React Native 0.81 (New Architecture) · TypeScript · Zustand · TanStack Query · react-native-mmkv · styled-components · Reanimated · react-native-svg · React Navigation · <a href="https://github.com/JunKwon91/rn-design-system">@junkwon91/rn-design-system</a></p>
+</section>
+
+<section id="schedule">
+  <h2>8. 일정</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>단계</th><th>내용</th><th>관련 항목</th></tr></thead>
+    <tbody>
+      <tr><td class="id">M1</td><td>로또 도메인 컴포넌트: 당첨공, 회차 카드, 당첨금 표, 번호판, 차트</td><td>F1–F7</td></tr>
+      <tr><td class="id">M2</td><td>데이터 레이어: GitHub raw fetch, MMKV 캐시, 오프라인 동작</td><td>N1, N2, S1, S2</td></tr>
+      <tr><td class="id">M3</td><td>화면 9개와 통계 집계 유틸</td><td>SCR-01–09, S4</td></tr>
+      <tr><td class="id">M4</td><td>추천 알고리즘 5종과 실데이터 시뮬레이션</td><td>F5, S3</td></tr>
+      <tr><td class="id">M5</td><td>공개 마무리: README, 스크린샷, iOS·Android 실기기 빌드, v1.0.0</td><td>S5</td></tr>
+      <tr><td class="id">M6</td><td>후속: 직접 만든 햅틱·홈 위젯 라이브러리 연동</td><td>범위 밖</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">각 단계의 실제 결과와 계획 대비 변경은 <a href="report.html">결과 보고서</a>에 정리했습니다.</p>
+</section>
+</main>
+</div>
+
+<footer>
+  <ul>
+    <li><a href="report.html">결과 보고서</a></li>
+    <li><a href="https://github.com/JunKwon91/lotto-stats">GitHub 저장소</a></li>
+    <li><a href="https://github.com/JunKwon91/lotto-stats/blob/main/DECISIONS.md">설계 결정 기록</a></li>
+    <li><a href="https://github.com/JunKwon91/lotto-data">데이터 파이프라인</a></li>
+  </ul>
+</footer>
+
+<script src="assets/plan.js"></script>
+</body>
+</html>

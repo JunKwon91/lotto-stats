@@ -1,0 +1,172 @@
+/* 기획서·결과 보고서 공용 스타일 — 모든 저장소의 docs/assets/plan.css 로 복사해 쓴다.
+   프로젝트마다 바꾸는 값은 없다. 문서 내용만 각 HTML 에서 바꾼다.
+
+   VOICE   회사 내부 기획 문서. 문서 정보, 변경 이력, 번호 매긴 절, 격자 표
+   IDEA    국내 IT 기업의 서비스 기획서·화면 설계서(스토리보드). 화면 위 번호 표시와 오른쪽 설명 표
+   PICTURE 화면 설계서마다 폰 프레임 시안과 빨간 번호 표식
+   COLOUR  모두 밝은 색. 연회색 바탕 위 흰 문서, 남색은 글자에만, 표 머리는 옅은 파랑회색, 빨강은 번호 표식에만
+   TYPE    IBM Plex Sans KR 하나로 제목·본문·숫자
+   LAYOUT  가운데 문서 한 장(최대 1080px). 1100px 이상이면 왼쪽에 목차 */
+
+:root{color-scheme:light;
+  --page:#f6f8fb;
+  --sheet:#ffffff;
+  --head:#f1f4f9;
+  --soft:#e8eefa;
+  --line:#dde2ea;
+  --ink:#1f2633;
+  --mute:#667085;
+  --navy:#24365c;
+  --link:#2b63d9;
+  --mark:#e5484d;
+  --ok:#e6f4ee;--okt:#127a52;
+  --chg:#fdf1de;--chgt:#9a5b00;
+  --cut:#fde8e7;--cutt:#b42318;
+  --add:#e8eefa;--addt:#2b63d9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--link);text-underline-offset:3px}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.35;color:var(--navy);text-wrap:balance}
+h1{font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--link);margin-bottom:16px}
+h3{font-size:16px;font-weight:700;margin:26px 0 10px}
+h4{font-size:15px;font-weight:600;margin:0}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.2em}
+li{margin:3px 0}
+.mute{color:var(--mute)}
+
+/* 상단 바 */
+.top{position:sticky;top:0;z-index:10;background:#fff;color:var(--navy);border-bottom:1px solid var(--line)}
+.top>div{max-width:1400px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:0 20px;min-height:52px;flex-wrap:wrap}
+.top b{font-weight:700;font-size:15px}
+.docs{display:flex;gap:2px}
+.docs a{padding:15px 12px 12px;font-size:14px;color:inherit;opacity:.7;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.docs a[aria-current=page]{opacity:1;font-weight:600;color:var(--link);border-bottom-color:var(--link)}
+.top .gh{margin-left:auto;color:inherit;opacity:.85;font-size:14px;white-space:nowrap}
+
+/* 문서 한 장 + 목차 */
+.wrap{max-width:1400px;margin:0 auto;padding:28px max(3vw,16px) 40px;display:grid;grid-template-columns:200px minmax(0,1080px);justify-content:center;gap:28px}
+.toc{position:sticky;top:76px;align-self:start;font-size:14px}
+.toc b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:5px 10px;color:var(--mute);text-decoration:none}
+.toc a:hover{color:var(--ink)}
+.toc a.on{background:var(--sheet);color:var(--navy);font-weight:600}
+.sheet{background:var(--sheet);border:1px solid var(--line);padding:clamp(20px,4vw,48px)}
+.sheet>section{padding-top:44px}
+.sheet>section:first-child{padding-top:0}
+
+/* 표지 */
+.cover .kind{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.cover .lead{font-size:16px;margin:12px 0 22px;max-width:52em}
+
+/* 격자 표 (회사 문서식) */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+thead th{background:var(--head);color:var(--navy);font-weight:600;white-space:nowrap}
+tbody th{background:var(--head);color:var(--navy);font-weight:600;width:8.5em;white-space:nowrap}
+td.c,th.c{text-align:center}
+td.id{white-space:nowrap;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:0 7px;border-radius:3px;white-space:nowrap;color:var(--t);background:var(--c)}
+.ok{--c:var(--ok);--t:var(--okt)}.chg{--c:var(--chg);--t:var(--chgt)}.cut{--c:var(--cut);--t:var(--cutt)}.add{--c:var(--add);--t:var(--addt)}.wait{--c:#eef0f3;--t:#5b6472}
+.adr{font-size:12px;color:var(--mute);white-space:nowrap}
+
+.quote{border:1px solid var(--line);border-left:4px solid var(--link);background:var(--head);padding:12px 16px;margin:12px 0;font-weight:500}
+.note{font-size:14px;color:var(--mute);margin:8px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 28px}
+
+/* 주요 화면 */
+.reel{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px;margin-top:14px;padding:16px;border:1px solid var(--line);background:#e7ebf1}
+.reel figure{margin:0}
+.reel img{border-radius:10px}
+.reel figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+
+/* 정보 구조도 */
+.ia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.ia .t{border:1px solid var(--line);display:grid;align-content:start}
+.ia .t>b{background:var(--soft);color:var(--navy);font-size:14px;font-weight:600;padding:6px 10px}
+.ia .t>span{font-size:13px;color:var(--mute);padding:6px 10px 4px}
+.ia .s{font-size:13px;margin:0 10px 8px;padding:5px 8px;border:1px dashed var(--line)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:14px}
+.flow span{border:1px solid var(--line);padding:5px 10px;background:var(--sheet)}
+.flow i{font-style:normal;color:var(--mute)}
+.flow span.me{border-color:var(--link);color:var(--link);background:var(--soft);font-weight:600}
+
+/* 화면 설계서: 화면 정보 표 + (폰 프레임 | 설명 표) */
+.sb{border:1px solid var(--line);margin:22px 0}
+.sb>.scroll>table{margin:0}
+.sb>.scroll>table th,.sb>.scroll>table td{border-width:0 1px 1px 0}
+.sb>.scroll>table tr>*:last-child{border-right:0}
+.sbody{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;padding:20px}
+.sbody table{margin:0}
+.desc td:first-child{width:2.8em;text-align:center}
+.desc td:nth-child(2){white-space:nowrap;font-weight:600}
+.no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--mark);color:#fff;font-size:12px;font-weight:700;line-height:1;font-style:normal}
+.policy{margin-top:14px;font-size:14px}
+.policy h4{margin-bottom:2px;font-size:14px}
+
+/* 폰 프레임 */
+.shot{margin:0;align-self:start}
+.shotbar{display:grid;gap:8px;justify-items:center;margin-bottom:10px}
+.seg,.pick{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.seg{border:1px solid var(--line);padding:2px}
+.seg button,.pick button{font:inherit;font-size:13px;border:0;background:none;color:var(--mute);padding:5px 12px;min-height:32px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--soft);color:var(--link);font-weight:600}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.pick button{border:1px solid var(--line)}
+.pick button[aria-pressed=true]{border-color:var(--link);color:var(--link);font-weight:600}
+.seg button:focus-visible,.pick button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.phone{background:#e4e8ef;border:1px solid #cfd5df;border-radius:27px;padding:4px}
+.view{aspect-ratio:390/844;border-radius:24px;overflow-y:auto;overscroll-behavior:contain;background:#161920;scrollbar-width:none}
+.view.light{background:#fff}
+.view::-webkit-scrollbar{display:none}
+.reelbar{display:flex;width:max-content;margin:14px 0 -4px}
+.view:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.scr{min-height:100%;display:flex;flex-direction:column}
+.scr img{width:100%;height:auto}
+.scr .pos{position:relative}
+.scr .pos .no{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.35);z-index:1}
+.scr .fill{flex:1}
+.scr .tabbar{position:sticky;bottom:0;z-index:2}
+.view .empty{height:100%;display:grid;place-items:center;color:#98a1b0;font-size:14px}
+.shot p{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 0}
+
+/* 결과 보고서: 화면 비교 */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:20px;border:1px solid var(--line);margin:18px 0}
+.cmp .shot{border-top:1px solid var(--line);padding-top:16px}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,270px));justify-content:center;gap:28px}
+.pane{min-width:0}
+.plabel{display:block;text-align:center;font-size:14px;color:var(--navy);margin-bottom:8px}
+.cmp h3{margin-top:0}
+
+footer{max-width:1080px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--mute);font-size:13px}
+footer ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;padding:0;margin:0;justify-content:center}
+
+@media(max-width:1100px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static}
+  .toc b{display:none}
+  .toc ol{display:flex;flex-wrap:wrap;gap:4px}
+  .toc a{border:1px solid var(--line);background:var(--sheet);padding:4px 10px}
+}
+@media(max-width:760px){
+  .sbody,.cmp{grid-template-columns:minmax(0,1fr)}
+  .shot{max-width:280px;width:100%;margin:0 auto}
+  .cmp .shot{max-width:none}
+  .panes{gap:12px}
+  .ia{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reel{grid-template-columns:repeat(var(--n,5),minmax(110px,1fr));overflow-x:auto}
+  .top .gh{display:none}
+  table{font-size:13px}
+  th,td{padding:6px 8px}
+  tbody th{width:auto;white-space:normal}
+  .desc td:nth-child(2){white-space:normal}
+}
+.view.still{overflow:hidden}
+.view.still .scr,.view.still .pos{height:100%}
+.view.still img{height:100%;object-fit:cover;object-position:top}
+.scr .empty{flex:1;height:auto;background:#eef1f5;color:#667085;font-size:13px;text-align:center;padding:0 12px}

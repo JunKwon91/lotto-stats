@@ -7,6 +7,13 @@
 ![New Architecture](https://img.shields.io/badge/New%20Architecture-Fabric-informational)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript)
 
+## 문서
+
+| 문서 | 내용 |
+|---|---|
+| [앱 기획서](https://junkwon91.github.io/lotto-stats/) | 개발 전에 정한 목표, 범위·성공 기준, 요구사항, 화면 설계(Figma 시안 다크·라이트) |
+| [결과 보고서](https://junkwon91.github.io/lotto-stats/report.html) | 성공 기준 달성 결과, 계획 대비 변경, 화면별 시안과 실제 화면 비교, 문제 해결 기록, 회고 |
+
 ## 정체성
 
 이 앱은 "당첨 예측 앱"이 아니라 **통계 분석 도구**입니다.
